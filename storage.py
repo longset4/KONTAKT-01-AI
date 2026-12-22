@@ -132,7 +132,7 @@ def verify_user_password(login: str, password: str) -> bool:
     stored = user.get("password", "")
     if is_hashed(stored):
         return hash_password(password) == stored
-    # Автомиграция старого открытого пароля пользователя в хеш при первом входе
+    # Авто - миграция старого открытого пароля пользователя в хеш при первом входе
     if password == stored:
         user["password"] = hash_password(password)
         save_accounts_raw(data)

@@ -1932,7 +1932,7 @@ class DatingApp(ctk.CTk):
         self.refresh_chat_box()
         self.save_progress()
 
-        # Увеличиваем счётчик версии диалога, чтобы при нескольких сообщениях подряд бот ответил на все сразу
+        # Увеличиваем счётчик версии диалога, чтобы при нескольких сообщениях подряд бот ответил на все сразу!
         msg_version = self.active_chat.get("msg_version", 0) + 1
         self.active_chat["msg_version"] = msg_version
 
