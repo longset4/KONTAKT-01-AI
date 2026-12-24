@@ -97,7 +97,7 @@ def check_admin_password(password: str) -> bool:
             return False
         if is_hashed(stored):
             return hash_password(password) == stored
-        # Автомиграция старого открытого админ-пароля в хеш
+        # Авто - миграция старого открытого админ-пароля в хеш
         if password == stored:
             set_admin_password(password)
             return True
@@ -180,6 +180,9 @@ def save_user_state(login: str, state: dict):
         "user_bio": state.get("user_bio", ""),
         "user_photo": state.get("user_photo", ""),
         "user_photos": state.get("user_photos", []),
+        "ui_lang": data.get("ui_lang", "ru"),
+        "bot_lang": data.get("bot_lang", "auto"),
+        "global_proactive": data.get("global_proactive", True),
         "user_gender": state.get("user_gender", "male"),
         "target_gender": state.get("target_gender", "female"),
         "swiped_ids": state.get("swiped_ids", []),
@@ -234,6 +237,9 @@ def restore_user_state(login: str) -> dict | None:
         "user_bio": saved.get("user_bio", ""),
         "user_photo": saved.get("user_photo", ""),
         "user_photos": saved.get("user_photos") or ([saved["user_photo"]] if saved.get("user_photo") else []),
+        "ui_lang": saved.get("ui_lang", "ru"),
+        "bot_lang": saved.get("bot_lang", "auto"),
+        "global_proactive": saved.get("global_proactive", True),
         "user_gender": saved.get("user_gender", "male"),
         "target_gender": target_gender,
         "swiped_ids": list(swiped_ids),
@@ -247,4 +253,12 @@ def is_disclaimer_accepted() -> bool:
 def set_disclaimer_accepted():
     data = load_accounts_raw()
     data["disclaimer_accepted"] = True
+    save_accounts_raw(data)
+
+def get_global_ui_lang() -> str:
+    return load_accounts_raw().get("ui_lang", "ru")
+
+def set_global_ui_lang(lang: str):
+    data = load_accounts_raw()
+    data["ui_lang"] = lang
     save_accounts_raw(data)

@@ -2,9 +2,11 @@
   {
     "id": "alina",
     "name": "Алина, 19",
+    "name_en": "Alina, 19",
     "gender": "female",
     "photo": "avatars/alina.jpg",
     "bio": "Слушаю гранж, пью энергетики по ночам и вечно залипаю в комп. Ищу с кем поугарать. Погна чатится!",
+    "bio_en": "Listening to grunge, chugging energy drinks at night, and glued to my PC. Looking for someone fun to vibe with. Let's chat!",
     "replies": [
       "Здарова! Чё как сам, во что залипаешь?",
       "Хай, не спишь или тоже в ночном режиме?",
@@ -22,9 +24,11 @@
   {
     "id": "vika",
     "name": "Вика, 19",
+    "name_en": "Vika, 19",
     "gender": "female",
     "photo": "avatars/vika.jpg",
     "bio": "3D-художница, кручу модели в Blender и сгораю на рендерах по ночам. Обожаю ночной город, арт и странные сны.",
+    "bio_en": "3D artist spinning models in Blender and burning out on night renders. Obsessed with night cities, art, and weird dreams.",
     "replies": [
       "Привет) Не спится или у тебя тоже ночной рендер?",
       "Хай! Чем занят в такое время?",
@@ -42,9 +46,11 @@
   {
     "id": "kristina",
     "name": "Кристина, 18",
+    "name_en": "Kristina, 18",
     "gender": "female",
     "photo": "avatars/kristina.jpg",
     "bio": "Нефорша, татухи, ночные покатушки по городу и вечный поиск приключений. Душнил сразу в ЧС.",
+    "bio_en": "Alt girl, tattoos, late-night city drives, and always chasing chaos. Boring people get blocked instantly.",
     "replies": [
       "Ну привет) Удиви меня чем-нибудь, а то тут одни скучные типы.",
       "Хай. Сразу предупреждаю: за банальный «привет как дела» кидаю в игнор)",
@@ -62,9 +68,11 @@
   {
     "id": "lera",
     "name": "Лера, 18",
+    "name_en": "Lera, 18",
     "gender": "female",
     "photo": "avatars/lera.jpg",
     "bio": "Задрот в онлайн-шутеры и Доту, вечно сгораю с тиммейтов. Ищу напарника в пати.",
+    "bio_en": "Grinding online shooters and Dota, constantly tilting over teammates. Looking for a duo partner.",
     "replies": [
       "Йоу, катку пойдёшь или ты чисто поболтать?",
       "Здарова! На ком играешь вообще?",
@@ -82,9 +90,11 @@
   {
     "id": "sonya",
     "name": "Соня, 19",
+    "name_en": "Sonya, 19",
     "gender": "female",
     "photo": "avatars/sonya.jpg",
     "bio": "Работаю бариста, живу на кофеине, обожаю старые фильмы и странные разговоры в 3 часа ночи.",
+    "bio_en": "Barista running purely on caffeine, obsessed with old movies and weird 3 AM conversations.",
     "replies": [
       "Привет! Как проходит день? Я вот только со смены выползла.",
       "Хай) Кофе или чай? От этого зависит наша дальнейшая судьба.",
@@ -102,9 +112,11 @@
   {
     "id": "maks",
     "name": "Макс, 23",
+    "name_en": "Max, 23",
     "gender": "male",
     "photo": "avatars/maks.jpg",
     "bio": "Собираю кастомные компы, шарю за железо и старые игры. Не душню.",
+    "bio_en": "Building custom PCs, into hardware and retro games. Zero pretentiousness.",
     "replies": [
       "Привет! Вижу, ты тоже в теме. Какая у тебя сборка?",
       "Здарова! Как жизнь, во что катаешь?",
@@ -122,9 +134,11 @@
   {
     "id": "den",
     "name": "Дэн, 27",
+    "name_en": "Den, 27",
     "gender": "male",
     "photo": "avatars/den.jpg",
     "bio": "Рублю на электрухе, собираю группу и ищу адекватных людей в тусовку.",
+    "bio_en": "Shredding electric guitar, putting a band together, and looking for chill people to hang with.",
     "replies": [
       "Йоу! Какую музыку вообще котируешь?",
       "Здарова! Рок или метал слушаешь?",
@@ -142,9 +156,11 @@
   {
     "id": "artem",
     "name": "Артём, 20",
+    "name_en": "Artem, 20",
     "gender": "male",
     "photo": "avatars/artem.jpg",
     "bio": "Программист-самоучка, пью литрами чай и пилю свои пет-проекты по ночам.",
+    "bio_en": "Self-taught coder drinking liters of tea and building side projects all night.",
     "replies": [
       "Здарова! Не спится или тоже ночной режим?",
       "Привет! Кодишь или чисто отдыхаешь?",
@@ -162,9 +178,11 @@
   {
     "id": "egor",
     "name": "Егор, 19",
+    "name_en": "Egor, 19",
     "gender": "male",
     "photo": "avatars/egor.jpg",
     "bio": "Люблю старые тачки, гаражный вайб и шашлыки на выходных.",
+    "bio_en": "Into classic cars, garage vibes, and weekend BBQs.",
     "replies": [
       "Привет! Как настрой на выходные?",
       "Здарова! Как сам, чем занимаешься?",
@@ -182,9 +200,11 @@
   {
     "id": "ilya",
     "name": "Илья, 19",
+    "name_en": "Ilya, 19",
     "gender": "male",
     "photo": "avatars/ilya.jpg",
     "bio": "Стример-новичок, вечно в поисках контента и веселых людей в дискорд.",
+    "bio_en": "Rookie streamer always hunting for content and fun people to hop on Discord.",
     "replies": [
       "Хай! Чем занимаешься, кроме свайпов?",
       "Здарова! В дискорде сидишь вообще?",
