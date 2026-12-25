@@ -23,7 +23,6 @@ def detect_message_lang(text: str) -> str:
         return "cyrillic"
     return "other"
 
-
 def generate_chat_reply(profile: dict, user_info: dict, extra_instruction: str = "", bot_lang: str = "auto") -> tuple[str, int]:
     is_bot_female = (profile.get("gender") == "female")
     is_user_female = (user_info.get("gender") == "female")
@@ -106,7 +105,11 @@ def generate_chat_reply(profile: dict, user_info: dict, extra_instruction: str =
             {"role": "user", "content": last_user_msg}
         ]
     else:
-        messages_to_send: list = profile["messages"] + [{"role": "system", "content": reminder}]
+        history_clean = [
+            {"role": "assistant" if m.get("role") == "bot" else m.get("role", "user"), "content": m.get("content", "")}
+            for m in profile["messages"]
+        ]
+        messages_to_send: list = history_clean + [{"role": "system", "content": reminder}]
 
     raw_reply = ""
     for _ in range(3):
@@ -248,7 +251,7 @@ def generate_proactive_message(
         role_lbl = user_name if msg.get("role") == "user" else profile.get("name", "Собеседник")
         content = msg.get("content", "")
         context_lines.append(f"{role_lbl}: {content}")
-        if msg.get("role") == "assistant":
+        if msg.get("role") in ("assistant", "bot"):
             prev_bot_msgs.append(content.lower())
 
     history_str = "\n".join(context_lines) if context_lines else "Вы только недавно замэтчились."

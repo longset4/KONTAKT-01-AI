@@ -737,7 +737,7 @@ class DatingApp(ctk.CTk):
         ).pack(anchor="w", padx=14, pady=(14, 4))
 
         g_state = locales.t(self.ui_lang, "on") if self.global_proactive else locales.t(self.ui_lang, "off")
-        ctk.CTkButton(
+        self.global_proactive_btn = ctk.CTkButton(
             card,
             text=f"🔔 {g_state}",
             height=38, font=("Consolas", 13, "bold"),
@@ -745,7 +745,8 @@ class DatingApp(ctk.CTk):
             fg_color="#18181b", hover_color="#27272a",
             border_width=1, border_color="#ccff00" if self.global_proactive else "#3f3f46",
             command=self.toggle_global_proactive
-        ).pack(fill="x", padx=14)
+        )
+        self.global_proactive_btn.pack(fill="x", padx=14)
 
         # 4. Индивидуальная инициатива по каждому мэтчу
         if self.matches:
@@ -758,15 +759,16 @@ class DatingApp(ctk.CTk):
                 p_on = m.get("proactive_enabled", True)
                 st_txt = locales.t(self.ui_lang, "on") if p_on else locales.t(self.ui_lang, "off")
                 age_part = f", {m['age']}" if m.get("age") else ""
-                ctk.CTkButton(
+                bot_btn = ctk.CTkButton(
                     card,
                     text=f"{self.get_bot_name(m)}{age_part}: {st_txt}",
                     height=34, font=("Consolas", 12, "bold"),
                     text_color="#ccff00" if p_on else "#71717a",
                     fg_color="#09090b", hover_color="#18181b",
-                    border_width=1, border_color="#27272a",
-                    command=lambda p=m: self.toggle_bot_proactive_from_settings(p)
-                ).pack(fill="x", padx=14, pady=3)
+                    border_width=1, border_color="#27272a"
+                )
+                bot_btn.configure(command=lambda p=m, b=bot_btn: self.toggle_bot_proactive_from_settings(p, b))
+                bot_btn.pack(fill="x", padx=14, pady=3)
 
         # Кнопка сохранения настроек
         ctk.CTkButton(
@@ -788,27 +790,41 @@ class DatingApp(ctk.CTk):
     def toggle_global_proactive(self):
         self.global_proactive = not self.global_proactive
         self.save_progress()
-        self.show_settings_screen()
+        g_state = locales.t(self.ui_lang, "on") if self.global_proactive else locales.t(self.ui_lang, "off")
+        self.global_proactive_btn.configure(
+            text=f"🔔 {g_state}",
+            text_color="#ccff00" if self.global_proactive else "#a1a1aa",
+            border_color="#ccff00" if self.global_proactive else "#3f3f46"
+        )
 
-    def toggle_bot_proactive_from_settings(self, profile: dict):
-        profile["proactive_enabled"] = not profile.get("proactive_enabled", True)
+    def toggle_bot_proactive_from_settings(self, profile: dict, btn=None):
+        new_val = not profile.get("proactive_enabled", True)
+        profile["proactive_enabled"] = new_val
         self.save_progress()
-        self.show_settings_screen()
+        if btn is not None:
+            st_txt = locales.t(self.ui_lang, "on") if new_val else locales.t(self.ui_lang, "off")
+            age_part = f", {profile['age']}" if profile.get("age") else ""
+            btn.configure(
+                text=f"{self.get_bot_name(profile)}{age_part}: {st_txt}",
+                text_color="#ccff00" if new_val else "#71717a"
+            )
 
     def apply_settings(self, ui_lang_map: dict, bot_lang_labels: dict):
+        old_ui_lang = self.ui_lang
         self.ui_lang = ui_lang_map.get(self._ui_lang_var.get(), "ru")
         storage.set_global_ui_lang(self.ui_lang)
         self.bot_lang = bot_lang_labels.get(self._bot_lang_var.get(), "auto")
         self.save_progress()
 
-        self.nav_swipe_btn.configure(text=locales.t(self.ui_lang, "tab_profiles"))
-        self.nav_chats_btn.configure(text=locales.t(self.ui_lang, "tab_chats"))
-        self.nav_profile_btn.configure(text=locales.t(self.ui_lang, "tab_profile"))
-        self.nav_settings_btn.configure(text=locales.t(self.ui_lang, "tab_settings"))
-        self.update_chats_badge()
-
         self.show_toast_notification(locales.t(self.ui_lang, "settings_saved"))
-        self.show_settings_screen()
+
+        if self.ui_lang != old_ui_lang:
+            self.nav_swipe_btn.configure(text=locales.t(self.ui_lang, "tab_profiles"))
+            self.nav_chats_btn.configure(text=locales.t(self.ui_lang, "tab_chats"))
+            self.nav_profile_btn.configure(text=locales.t(self.ui_lang, "tab_profile"))
+            self.nav_settings_btn.configure(text=locales.t(self.ui_lang, "tab_settings"))
+            self.update_chats_badge()
+            self.show_settings_screen()
 
     def make_circle_avatar(self, path: str, size: tuple[int, int] = (64, 64)):
         if not path or not os.path.exists(path):
@@ -2354,7 +2370,7 @@ class DatingApp(ctk.CTk):
         if profile.get("blocked") or profile.get("user_blocked_until", 0) > time.time():
             return
         profile["messages"].append({
-            "role": "bot",
+            "role": "assistant",
             "content": text,
             "time": datetime.now().strftime("%H:%M")
         })
